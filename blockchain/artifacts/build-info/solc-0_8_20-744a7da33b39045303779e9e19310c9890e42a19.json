@@ -1,0 +1,46 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_20-744a7da33b39045303779e9e19310c9890e42a19",
+  "solcVersion": "0.8.20",
+  "solcLongVersion": "0.8.20+commit.a1b79de6",
+  "compilerType": "solc",
+  "userSourceNameMap": {
+    "contracts/OrganChain.sol": "project/contracts/OrganChain.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "shanghai",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/OrganChain.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ncontract OrganChain {\n    address public owner;\n\n    struct Record {\n        bool exists;\n        string id;\n        string name;\n        string organ;\n        string bloodGroup;\n        uint256 timestamp;\n    }\n\n    mapping(string => Record) private donors;\n    mapping(string => Record) private recipients;\n\n    event DonorVerified(string indexed id, string name, string organ, string bloodGroup, uint256 timestamp);\n    event RecipientVerified(string indexed id, string name, string organ, string bloodGroup, uint256 timestamp);\n\n    modifier onlyOwner() {\n        require(msg.sender == owner, \"Only owner can call this function\");\n        _;\n    }\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    function verifyDonor(\n        string calldata _id,\n        string calldata _name,\n        string calldata _organ,\n        string calldata _bloodGroup\n    ) external onlyOwner {\n        require(!donors[_id].exists, \"Donor already verified on-chain\");\n        donors[_id] = Record(true, _id, _name, _organ, _bloodGroup, block.timestamp);\n        emit DonorVerified(_id, _name, _organ, _bloodGroup, block.timestamp);\n    }\n\n    function verifyRecipient(\n        string calldata _id,\n        string calldata _name,\n        string calldata _organ,\n        string calldata _bloodGroup\n    ) external onlyOwner {\n        require(!recipients[_id].exists, \"Recipient already verified on-chain\");\n        recipients[_id] = Record(true, _id, _name, _organ, _bloodGroup, block.timestamp);\n        emit RecipientVerified(_id, _name, _organ, _bloodGroup, block.timestamp);\n    }\n\n    function getDonor(string calldata _id) external view returns (\n        bool exists,\n        string memory id,\n        string memory name,\n        string memory organ,\n        string memory bloodGroup,\n        uint256 timestamp\n    ) {\n        Record memory r = donors[_id];\n        return (r.exists, r.id, r.name, r.organ, r.bloodGroup, r.timestamp);\n    }\n\n    function getRecipient(string calldata _id) external view returns (\n        bool exists,\n        string memory id,\n        string memory name,\n        string memory organ,\n        string memory bloodGroup,\n        uint256 timestamp\n    ) {\n        Record memory r = recipients[_id];\n        return (r.exists, r.id, r.name, r.organ, r.bloodGroup, r.timestamp);\n    }\n}\n"
+      }
+    }
+  }
+}

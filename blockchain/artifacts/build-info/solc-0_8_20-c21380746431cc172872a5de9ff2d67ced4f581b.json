@@ -1,0 +1,46 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_20-c21380746431cc172872a5de9ff2d67ced4f581b",
+  "solcVersion": "0.8.20",
+  "solcLongVersion": "0.8.20+commit.a1b79de6",
+  "compilerType": "solc",
+  "userSourceNameMap": {
+    "contracts/OrganChainGDPR.sol": "project/contracts/OrganChainGDPR.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "shanghai",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/OrganChainGDPR.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\n/**\n * @title OrganChainGDPR\n * @dev GDPR & HIPAA compliant version of OrganChain smart contract.\n * Replaces plaintext PII (names) with cryptographic hashes to secure sensitive patient data on-chain.\n */\ncontract OrganChainGDPR {\n    address public owner;\n\n    struct Record {\n        bool exists;\n        string id;\n        bytes32 patientHash; // Cryptographic hash: keccak256(abi.encodePacked(id, name, hospitalName, salt))\n        string organ;\n        string bloodGroup;\n        uint256 timestamp;\n    }\n\n    mapping(string => Record) private donors;\n    mapping(string => Record) private recipients;\n\n    event DonorVerified(string indexed id, bytes32 indexed patientHash, string organ, string bloodGroup, uint256 timestamp);\n    event RecipientVerified(string indexed id, bytes32 indexed patientHash, string organ, string bloodGroup, uint256 timestamp);\n\n    modifier onlyOwner() {\n        require(msg.sender == owner, \"Only owner can call this function\");\n        _;\n    }\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    /**\n     * @dev Verifies a donor on-chain with a private hash instead of a plaintext name.\n     */\n    function verifyDonor(\n        string calldata _id,\n        bytes32 _patientHash,\n        string calldata _organ,\n        string calldata _bloodGroup\n    ) external onlyOwner {\n        require(!donors[_id].exists, \"Donor already verified on-chain\");\n        donors[_id] = Record(true, _id, _patientHash, _organ, _bloodGroup, block.timestamp);\n        emit DonorVerified(_id, _patientHash, _organ, _bloodGroup, block.timestamp);\n    }\n\n    /**\n     * @dev Verifies a recipient on-chain with a private hash instead of a plaintext name.\n     */\n    function verifyRecipient(\n        string calldata _id,\n        bytes32 _patientHash,\n        string calldata _organ,\n        string calldata _bloodGroup\n    ) external onlyOwner {\n        require(!recipients[_id].exists, \"Recipient already verified on-chain\");\n        recipients[_id] = Record(true, _id, _patientHash, _organ, _bloodGroup, block.timestamp);\n        emit RecipientVerified(_id, _patientHash, _organ, _bloodGroup, block.timestamp);\n    }\n\n    /**\n     * @dev Returns the donor details.\n     */\n    function getDonor(string calldata _id) external view returns (\n        bool exists,\n        string memory id,\n        bytes32 patientHash,\n        string memory organ,\n        string memory bloodGroup,\n        uint256 timestamp\n    ) {\n        Record memory r = donors[_id];\n        return (r.exists, r.id, r.patientHash, r.organ, r.bloodGroup, r.timestamp);\n    }\n\n    /**\n     * @dev Returns the recipient details.\n     */\n    function getRecipient(string calldata _id) external view returns (\n        bool exists,\n        string memory id,\n        bytes32 patientHash,\n        string memory organ,\n        string memory bloodGroup,\n        uint256 timestamp\n    ) {\n        Record memory r = recipients[_id];\n        return (r.exists, r.id, r.patientHash, r.organ, r.bloodGroup, r.timestamp);\n    }\n}\n"
+      }
+    }
+  }
+}
