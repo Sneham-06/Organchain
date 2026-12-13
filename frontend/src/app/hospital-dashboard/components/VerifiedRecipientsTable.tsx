@@ -45,9 +45,7 @@ export default function VerifiedRecipientsTable({ recipients }: VerifiedRecipien
     <div className="card overflow-hidden">
       <div className="flex items-center justify-between px-5 py-4 border-b border-border gap-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">
-            Verified Recipients
-          </h2>
+          <h2 className="text-base font-semibold text-foreground">Verified Recipients</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             {recipients.length} total verified recipients
           </p>
@@ -95,10 +93,7 @@ export default function VerifiedRecipientsTable({ recipients }: VerifiedRecipien
           <tbody className="divide-y divide-border">
             {filtered.length === 0 ? (
               <tr>
-                <td
-                  colSpan={10}
-                  className="px-4 py-10 text-center text-muted-foreground text-sm"
-                >
+                <td colSpan={10} className="px-4 py-10 text-center text-muted-foreground text-sm">
                   No verified recipients match your search
                 </td>
               </tr>
@@ -136,8 +131,10 @@ export default function VerifiedRecipientsTable({ recipients }: VerifiedRecipien
                     {r.verifiedAt}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="font-mono text-xs text-primary bg-primary/10 px-2 py-0.5 rounded max-w-[140px] inline-block truncate align-bottom"
-                      title={r.txHash}>
+                    <span
+                      className="font-mono text-xs text-primary bg-primary/10 px-2 py-0.5 rounded max-w-[140px] inline-block truncate align-bottom"
+                      title={r.txHash}
+                    >
                       {r.txHash}
                     </span>
                   </td>
@@ -151,14 +148,22 @@ export default function VerifiedRecipientsTable({ recipients }: VerifiedRecipien
                     {isAdmin ? (
                       <button
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all duration-150"
-                        style={{ background: 'rgba(14,165,233,0.08)', border: '1px solid rgba(14,165,233,0.2)', color: '#0ea5e9' }}
+                        style={{
+                          background: 'rgba(14,165,233,0.08)',
+                          border: '1px solid rgba(14,165,233,0.2)',
+                          color: '#0ea5e9',
+                        }}
                       >
                         <Settings2 size={11} /> Manage
                       </button>
                     ) : (
                       <button
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all duration-150"
-                        style={{ background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.2)', color: '#8b5cf6' }}
+                        style={{
+                          background: 'rgba(139,92,246,0.08)',
+                          border: '1px solid rgba(139,92,246,0.2)',
+                          color: '#8b5cf6',
+                        }}
                       >
                         <FilePen size={11} /> Add Note
                       </button>

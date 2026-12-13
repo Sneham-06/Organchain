@@ -26,10 +26,7 @@ export default function ConfirmModal({
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"
-        onClick={onCancel}
-      />
+      <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onClick={onCancel} />
       <div className="relative card-elevated p-6 w-full max-w-md fade-in">
         <button
           onClick={onCancel}
@@ -41,7 +38,7 @@ export default function ConfirmModal({
           <div
             className={[
               'w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0',
-              variant === 'danger' ?'bg-danger-bg text-danger' :'bg-success-bg text-success',
+              variant === 'danger' ? 'bg-danger-bg text-danger' : 'bg-success-bg text-success',
             ].join(' ')}
           >
             <AlertTriangle size={20} />
@@ -57,9 +54,7 @@ export default function ConfirmModal({
           </button>
           <button
             onClick={onConfirm}
-            className={
-              variant === 'danger' ? 'btn-danger' : 'btn-success'
-            }
+            className={variant === 'danger' ? 'btn-danger' : 'btn-success'}
           >
             {confirmLabel}
           </button>

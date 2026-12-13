@@ -47,13 +47,21 @@ export default function CtaSection() {
     <section id="about" className="py-24" style={{ background: '#fafafa' }}>
       <div className="max-w-screen-xl mx-auto px-5 lg:px-8">
         <div className="text-center mb-16">
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: '#71717a' }}>Get Started</p>
-          <h2 className="text-4xl font-extrabold mb-4" style={{ color: '#09090b', letterSpacing: '-0.03em' }}>
+          <p
+            className="text-xs font-semibold uppercase tracking-widest mb-3"
+            style={{ color: '#71717a' }}
+          >
+            Get Started
+          </p>
+          <h2
+            className="text-4xl font-extrabold mb-4"
+            style={{ color: '#09090b', letterSpacing: '-0.03em' }}
+          >
             Access the OrganChain platform
           </h2>
           <p className="max-w-xl mx-auto text-base" style={{ color: '#52525b', lineHeight: '1.6' }}>
-            Choose your role to access the platform — hospitals, donors, and recipients each
-            have a dedicated portal.
+            Choose your role to access the platform — hospitals, donors, and recipients each have a
+            dedicated portal.
           </p>
         </div>
 
@@ -67,11 +75,12 @@ export default function CtaSection() {
                 style={{
                   boxShadow: '0 4px 20px rgba(0,0,0,0.02)',
                 }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.boxShadow = `0 12px 40px ${item.iconColor}15, 0 4px 12px rgba(0,0,0,0.05)`;
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.boxShadow =
+                    `0 12px 40px ${item.iconColor}15, 0 4px 12px rgba(0,0,0,0.05)`;
                   (e.currentTarget as HTMLElement).style.borderColor = `${item.iconColor}30`;
                 }}
-                onMouseLeave={e => {
+                onMouseLeave={(e) => {
                   (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 20px rgba(0,0,0,0.02)';
                   (e.currentTarget as HTMLElement).style.borderColor = '#e4e4e7';
                 }}
@@ -102,8 +111,12 @@ export default function CtaSection() {
                   href={item.href}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold transition-all duration-200"
                   style={{ background: '#09090b', color: '#fafafa' }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#27272a'; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#09090b'; }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = '#27272a';
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = '#09090b';
+                  }}
                 >
                   {item.label} <ArrowRight size={16} />
                 </Link>

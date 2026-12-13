@@ -1,7 +1,7 @@
 export function formatErrorMessage(err: any, fallback = 'Operation failed'): string {
   if (!err) return fallback;
   const msg = typeof err === 'string' ? err : err?.message || err?.error || fallback;
-  
+
   if (
     msg.includes('CALL_EXCEPTION') ||
     msg.includes('transaction execution reverted') ||

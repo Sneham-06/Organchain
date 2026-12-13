@@ -153,15 +153,18 @@ export default function AIMatchingContent() {
     const wUrgency = urgencyWeight / total;
     const wWait = waitWeight / total;
 
-    return recipientsList.map((r) => {
-      const finalScore = r.compatibilityScore * wCompat + r.urgencyScore * wUrgency + r.waitingScore * wWait;
-      const aiConfidence = Math.round(finalScore * 0.95 + 4);
-      return {
-        ...r,
-        finalScore,
-        aiConfidence,
-      };
-    }).sort((a, b) => b.finalScore - a.finalScore);
+    return recipientsList
+      .map((r) => {
+        const finalScore =
+          r.compatibilityScore * wCompat + r.urgencyScore * wUrgency + r.waitingScore * wWait;
+        const aiConfidence = Math.round(finalScore * 0.95 + 4);
+        return {
+          ...r,
+          finalScore,
+          aiConfidence,
+        };
+      })
+      .sort((a, b) => b.finalScore - a.finalScore);
   }, [recipientsList, compatWeight, urgencyWeight, waitWeight]);
 
   const selected = weightedRecipients.find((r) => r.id === selectedId);
@@ -169,13 +172,13 @@ export default function AIMatchingContent() {
   const loadMatchingData = async (forceReanalyze = false) => {
     try {
       setLoading(true);
-      
+
       const currentHospital = profile?.hospital_name || 'Apollo Hospitals, Chennai';
-      
+
       let targetDonorId = queryDonorId;
       if (!targetDonorId) {
         try {
-          const donorsRes = await donorService.getAll('verified') as any;
+          const donorsRes = (await donorService.getAll('verified')) as any;
           const liveVerifiedDonors = donorsRes?.data || [];
           if (liveVerifiedDonors.length > 0) {
             targetDonorId = liveVerifiedDonors[0].id;
@@ -184,18 +187,18 @@ export default function AIMatchingContent() {
           console.warn('Failed to fetch verified donors for default matching view:', err);
         }
       }
-      
+
       if (!targetDonorId) {
         targetDonorId = 'vd-001';
       }
-      
+
       setActiveDonorId(targetDonorId);
 
       // 1. Fetch donor details
       let currentDonor: any = null;
       let isDemo = false;
       try {
-        const donorRes = await donorService.getById(targetDonorId) as any;
+        const donorRes = (await donorService.getById(targetDonorId)) as any;
         if (donorRes?.success && donorRes?.data) {
           currentDonor = donorRes.data;
           setDonor(currentDonor);
@@ -276,7 +279,7 @@ export default function AIMatchingContent() {
             waitingScore: 96,
             finalScore: 93.8,
             aiConfidence: 94,
-          }
+          },
         ];
         setRecipientsList(mockRecips);
         setSelectedId(mockRecips[0]?.id || '');
@@ -285,18 +288,18 @@ export default function AIMatchingContent() {
       }
 
       // 2. Fetch existing matching results for this donor
-      let matchResultsRes = await matchingService.getResults(targetDonorId) as any;
+      let matchResultsRes = (await matchingService.getResults(targetDonorId)) as any;
       let matches = matchResultsRes?.data || [];
- 
+
       // 3. If no matches exist or we are forcing a re-analysis, fetch verified recipients of same organ type and calculate matches
       if (matches.length === 0 || forceReanalyze) {
         setIsAnalyzing(true);
         // Fetch all verified recipients with the same required organ
-        const recipsRes = await recipientService.getAll('verified') as any;
+        const recipsRes = (await recipientService.getAll('verified')) as any;
         const candidates = (recipsRes?.data || []).filter(
           (r: any) => r.required_organ === currentDonor.organ
         );
- 
+
         if (candidates.length === 0) {
           toast.info('No verified recipients found needing this organ type');
         } else {
@@ -307,7 +310,7 @@ export default function AIMatchingContent() {
             )
           );
           // Refetch results
-          matchResultsRes = await matchingService.getResults(targetDonorId) as any;
+          matchResultsRes = (await matchingService.getResults(targetDonorId)) as any;
           matches = matchResultsRes?.data || [];
         }
         setIsAnalyzing(false);
@@ -323,7 +326,9 @@ export default function AIMatchingContent() {
           bloodGroup: r.blood_group,
           requiredOrgan: r.required_organ,
           urgency: r.urgency,
-          waitingTime: r.waiting_time_days ? `${(r.waiting_time_days / 365).toFixed(1)} years` : '1.5 years',
+          waitingTime: r.waiting_time_days
+            ? `${(r.waiting_time_days / 365).toFixed(1)} years`
+            : '1.5 years',
           waitingYears: r.waiting_time_days ? r.waiting_time_days / 365 : 1.5,
           hospital: r.hospital_name || currentHospital,
           medicalCondition: r.medical_condition || 'Unknown',
@@ -336,13 +341,11 @@ export default function AIMatchingContent() {
       });
 
       // Deduplicate recipients by ID
-      const uniqueRecipients = Array.from(
-        new Map(mappedRecipients.map((r) => [r.id, r])).values()
-      );
+      const uniqueRecipients = Array.from(new Map(mappedRecipients.map((r) => [r.id, r])).values());
 
       // Sort by final score descending
       uniqueRecipients.sort((a, b) => b.finalScore - a.finalScore);
-      
+
       setRecipientsList(uniqueRecipients);
       if (uniqueRecipients.length > 0) {
         setSelectedId(uniqueRecipients[0].id);
@@ -359,7 +362,7 @@ export default function AIMatchingContent() {
     loadMatchingData();
     // Simulate live block updates
     const blockInterval = setInterval(() => {
-      setBlockHeight(h => h + 1);
+      setBlockHeight((h) => h + 1);
     }, 8000);
     return () => clearInterval(blockInterval);
   }, [queryDonorId]);
@@ -370,19 +373,21 @@ export default function AIMatchingContent() {
 
   const handleApprove = async () => {
     setConfirmOpen(false);
-    
+
     if (demoMode) {
       setApproved(true);
-      setApprovedTx(`0x${Math.random().toString(16).slice(2, 10)}...${Math.random().toString(16).slice(2, 6)}`);
+      setApprovedTx(
+        `0x${Math.random().toString(16).slice(2, 10)}...${Math.random().toString(16).slice(2, 6)}`
+      );
       toast.success('Organ allocation approved (Demo Mode)');
       return;
     }
 
     try {
       setLoading(true);
-      
+
       const newTxHash = `0x${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}`;
-      
+
       // Save organ_transferred transaction to database
       const { data, error } = await supabase.from('blockchain_transactions').insert({
         tx_hash: newTxHash,
@@ -410,7 +415,9 @@ export default function AIMatchingContent() {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-3">
         <RefreshCw className="animate-spin text-primary" size={32} />
-        <p className="text-sm text-muted-foreground animate-pulse">Running AI matching diagnostics...</p>
+        <p className="text-sm text-muted-foreground animate-pulse">
+          Running AI matching diagnostics...
+        </p>
       </div>
     );
   }
@@ -422,13 +429,23 @@ export default function AIMatchingContent() {
         <div className="flex items-start gap-3 px-5 py-4 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 text-amber-800 dark:text-amber-200 shadow-sm">
           <span className="w-2 h-2 rounded-full animate-pulse mt-1.5 bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)] flex-shrink-0" />
           <div className="text-xs" style={{ lineHeight: '1.6' }}>
-            <strong className="font-bold text-sm text-amber-900 dark:text-amber-300">Demo Fallback Mode Active</strong>
+            <strong className="font-bold text-sm text-amber-900 dark:text-amber-300">
+              Demo Fallback Mode Active
+            </strong>
             <p className="mt-1 text-amber-800/80 dark:text-amber-200/70">
-              The system is currently running on simulated mock data because the database is either offline or the schema hasn't been applied. 
-              Please ensure you copy and paste the contents of <a href="file:///d:/organchain/database/schema.sql" className="underline font-bold text-amber-950 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300">schema.sql</a> into your Supabase SQL Editor and click <strong>Run</strong> first.
+              The system is currently running on simulated mock data because the database is either
+              offline or the schema has not been applied. Apply <code>database/schema.sql</code> in
+              your Supabase SQL Editor before using live database records.
             </p>
             <p className="mt-2 text-amber-800/80 dark:text-amber-200/70">
-              Once applied, register a donor, verify them in the <a href="/hospital-dashboard/donors" className="underline font-bold text-amber-950 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300">Donors Tab</a>, and click <strong>Run AI Match</strong> to perform matches on live database records.
+              Once applied, register a donor, verify them in the{' '}
+              <a
+                href="/hospital-dashboard/donors"
+                className="underline font-bold text-amber-950 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300"
+              >
+                Donors Tab
+              </a>
+              , and click <strong>Run AI Match</strong> to perform matches on live database records.
             </p>
           </div>
         </div>
@@ -451,7 +468,8 @@ export default function AIMatchingContent() {
             </h1>
           </div>
           <p className="text-sm" style={{ color: 'var(--dash-muted)' }}>
-            Donor: {donor?.name} · {donor?.organ} · Blood Group {donor?.blood_group || donor?.bloodGroup} · {donor?.hospital_name || donor?.hospital}
+            Donor: {donor?.name} · {donor?.organ} · Blood Group{' '}
+            {donor?.blood_group || donor?.bloodGroup} · {donor?.hospital_name || donor?.hospital}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -470,11 +488,7 @@ export default function AIMatchingContent() {
               </span>
             </div>
           )}
-          <button
-            onClick={handleReanalyze}
-            disabled={isAnalyzing}
-            className="btn-outline text-sm"
-          >
+          <button onClick={handleReanalyze} disabled={isAnalyzing} className="btn-outline text-sm">
             <RefreshCw size={15} className={isAnalyzing ? 'animate-spin' : ''} />
             {isAnalyzing ? 'Re-analyzing…' : 'Re-run AI Analysis'}
           </button>
@@ -492,21 +506,36 @@ export default function AIMatchingContent() {
       >
         <div
           className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-          style={{ background: 'rgba(168, 85, 247, 0.15)', border: '1px solid rgba(168, 85, 247, 0.3)' }}
+          style={{
+            background: 'rgba(168, 85, 247, 0.15)',
+            border: '1px solid rgba(168, 85, 247, 0.3)',
+          }}
         >
           <Zap size={16} style={{ color: '#a855f7' }} />
         </div>
         {weightedRecipients.length > 0 ? (
           <p className="text-sm text-violet-950 dark:text-violet-200">
-            <span className="font-bold" style={{ color: '#7c3aed' }}>AI Recommendation:</span>{' '}
+            <span className="font-bold" style={{ color: '#7c3aed' }}>
+              AI Recommendation:
+            </span>{' '}
             {weightedRecipients[0]?.name} is the highest-priority match with a final score of{' '}
-            <span className="font-bold tabular-nums" style={{ color: '#059669' }}>{weightedRecipients[0]?.finalScore.toFixed(1)}</span> and{' '}
-            <span className="font-bold tabular-nums" style={{ color: '#0284c7' }}>{weightedRecipients[0]?.aiConfidence}%</span> AI confidence.
-            Blood group compatibility, medical urgency, and wait times are weighted dynamically.
+            <span className="font-bold tabular-nums" style={{ color: '#059669' }}>
+              {weightedRecipients[0]?.finalScore.toFixed(1)}
+            </span>{' '}
+            and{' '}
+            <span className="font-bold tabular-nums" style={{ color: '#0284c7' }}>
+              {weightedRecipients[0]?.aiConfidence}%
+            </span>{' '}
+            AI confidence. Blood group compatibility, medical urgency, and wait times are weighted
+            dynamically.
           </p>
         ) : (
           <p className="text-sm" style={{ color: 'var(--dash-muted)' }}>
-            <span className="font-bold" style={{ color: '#7c3aed' }}>AI Compatibility System:</span> No matching candidate recipients have been calculated yet for this organ type. Click Re-run to search.
+            <span className="font-bold" style={{ color: '#7c3aed' }}>
+              AI Compatibility System:
+            </span>{' '}
+            No matching candidate recipients have been calculated yet for this organ type. Click
+            Re-run to search.
           </p>
         )}
       </div>
@@ -517,18 +546,23 @@ export default function AIMatchingContent() {
           <DonorProfileCard donor={donor} />
 
           {/* AI Weight Tuner Card */}
-          <div 
+          <div
             className="rounded-2xl p-5"
-            style={{ 
-              background: 'var(--dash-card)', 
-              border: '1px solid var(--border)', 
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.02)' 
+            style={{
+              background: 'var(--dash-card)',
+              border: '1px solid var(--border)',
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.02)',
             }}
           >
-            <div className="flex items-center justify-between mb-4 border-b pb-3" style={{ borderColor: 'var(--border)' }}>
+            <div
+              className="flex items-center justify-between mb-4 border-b pb-3"
+              style={{ borderColor: 'var(--border)' }}
+            >
               <div className="flex items-center gap-2">
                 <Sliders size={16} className="text-violet-500" />
-                <h3 className="text-sm font-bold text-foreground">AI Match Sandbox & Weight Tuner</h3>
+                <h3 className="text-sm font-bold text-foreground">
+                  AI Match Sandbox & Weight Tuner
+                </h3>
               </div>
               <button
                 onClick={() => {
@@ -545,8 +579,8 @@ export default function AIMatchingContent() {
             </div>
 
             <p className="text-[11px] mb-4 text-muted-foreground leading-relaxed">
-              Tweak the slider values to simulate real-time adjustments to the matching logic. 
-              The overall scores and ranks of the candidates will update instantly.
+              Tweak the slider values to simulate real-time adjustments to the matching logic. The
+              overall scores and ranks of the candidates will update instantly.
             </p>
 
             <div className="space-y-4">
@@ -555,7 +589,10 @@ export default function AIMatchingContent() {
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-foreground">Tissue / HLA Compatibility</span>
                   <span className="font-mono text-violet-500 font-bold">
-                    {Math.round((compatWeight / (compatWeight + urgencyWeight + waitWeight || 1)) * 100)}%
+                    {Math.round(
+                      (compatWeight / (compatWeight + urgencyWeight + waitWeight || 1)) * 100
+                    )}
+                    %
                   </span>
                 </div>
                 <input
@@ -573,7 +610,10 @@ export default function AIMatchingContent() {
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-foreground">Medical Urgency (MELD/LAS)</span>
                   <span className="font-mono text-rose-500 font-bold">
-                    {Math.round((urgencyWeight / (compatWeight + urgencyWeight + waitWeight || 1)) * 100)}%
+                    {Math.round(
+                      (urgencyWeight / (compatWeight + urgencyWeight + waitWeight || 1)) * 100
+                    )}
+                    %
                   </span>
                 </div>
                 <input
@@ -591,7 +631,10 @@ export default function AIMatchingContent() {
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-foreground">Waiting Time Duration</span>
                   <span className="font-mono text-cyan-500 font-bold">
-                    {Math.round((waitWeight / (compatWeight + urgencyWeight + waitWeight || 1)) * 100)}%
+                    {Math.round(
+                      (waitWeight / (compatWeight + urgencyWeight + waitWeight || 1)) * 100
+                    )}
+                    %
                   </span>
                 </div>
                 <input
@@ -605,9 +648,17 @@ export default function AIMatchingContent() {
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t text-[10px] text-muted-foreground flex items-center justify-between" style={{ borderColor: 'var(--border)' }}>
-              <span>Formula: <span className="font-mono">Score = (Tissue × W₁ + Urgency × W₂ + Wait × W₃)</span></span>
-              <span className="px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-500 font-bold">W₁ + W₂ + W₃ = 100%</span>
+            <div
+              className="mt-4 pt-3 border-t text-[10px] text-muted-foreground flex items-center justify-between"
+              style={{ borderColor: 'var(--border)' }}
+            >
+              <span>
+                Formula:{' '}
+                <span className="font-mono">Score = (Tissue × W₁ + Urgency × W₂ + Wait × W₃)</span>
+              </span>
+              <span className="px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-500 font-bold">
+                W₁ + W₂ + W₃ = 100%
+              </span>
             </div>
           </div>
 

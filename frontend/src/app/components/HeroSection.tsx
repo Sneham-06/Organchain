@@ -8,13 +8,11 @@ export default function HeroSection() {
     <section className="p-4 md:p-6 lg:p-8 min-h-[96vh] flex flex-col bg-[#f8f9fa]">
       {/* The big rounded card */}
       <div className="relative flex-1 w-full rounded-[2.5rem] overflow-hidden flex flex-col">
-        
         {/* Background Image - two hands, one giving to another — warm medical feel */}
         <div
           className="absolute inset-0 w-full h-full bg-cover bg-center"
           style={{
-            backgroundImage:
-              "url('/hero-bg.jpg')",
+            backgroundImage: "url('/hero-bg.jpg')",
           }}
         />
 
@@ -24,7 +22,6 @@ export default function HeroSection() {
 
         {/* Content container */}
         <div className="relative z-10 flex flex-col justify-between flex-1 p-8 md:p-12 lg:p-14">
-
           {/* Top Logo */}
           <div className="flex items-center gap-2">
             <Leaf className="text-white" size={20} />
@@ -33,18 +30,19 @@ export default function HeroSection() {
 
           {/* Bottom Content Area */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mt-auto">
-
             {/* Headlines */}
             <div className="max-w-2xl">
               <h1
                 className="font-bold text-white leading-[1.08] mb-5"
                 style={{ fontSize: 'clamp(2.8rem, 7vw, 5rem)', letterSpacing: '-0.02em' }}
               >
-                Care that connects<br />lives
+                Care that connects
+                <br />
+                lives
               </h1>
               <p className="text-sm md:text-base text-white/80 max-w-md font-normal leading-relaxed">
-                Helping hospitals and donors find meaningful matches and
-                giving patients a second chance at life through AI precision.
+                Helping hospitals and donors find meaningful matches and giving patients a second
+                chance at life through AI precision.
               </p>
             </div>
 
@@ -58,7 +56,6 @@ export default function HeroSection() {
                 Hospital Portal
               </Link>
             </div>
-
           </div>
         </div>
       </div>

@@ -5,9 +5,7 @@ import { DashboardProvider } from '@/context/DashboardContext';
 export default function HospitalLayout({ children }: { children: React.ReactNode }) {
   return (
     <DashboardProvider>
-      <DashboardLayout>
-        {children}
-      </DashboardLayout>
+      <DashboardLayout>{children}</DashboardLayout>
     </DashboardProvider>
   );
 }

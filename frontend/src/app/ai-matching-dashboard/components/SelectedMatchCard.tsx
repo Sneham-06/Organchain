@@ -6,7 +6,6 @@ import { Recipient } from './AIMatchingContent';
 import Icon from '@/components/ui/AppIcon';
 import { useAuth } from '@/context/AuthContext';
 
-
 interface SelectedMatchCardProps {
   recipient: Recipient;
   approved: boolean;
@@ -40,7 +39,11 @@ export default function SelectedMatchCard({
             className="w-7 h-7 rounded-lg flex items-center justify-center"
             style={{ background: accentGlow, border: `1px solid ${accentBorder}` }}
           >
-            {approved ? <CheckCircle2 size={14} style={{ color: accentColor }} /> : <Brain size={14} style={{ color: accentColor }} />}
+            {approved ? (
+              <CheckCircle2 size={14} style={{ color: accentColor }} />
+            ) : (
+              <Brain size={14} style={{ color: accentColor }} />
+            )}
           </div>
           <span
             className="text-xs font-bold uppercase tracking-widest"
@@ -53,7 +56,9 @@ export default function SelectedMatchCard({
         {/* Recipient name */}
         <div className="flex items-start justify-between mb-4">
           <div>
-            <h3 className="text-lg font-bold" style={{ color: '#09090b' }}>{r.name}</h3>
+            <h3 className="text-lg font-bold" style={{ color: '#09090b' }}>
+              {r.name}
+            </h3>
             <p className="text-xs mt-0.5" style={{ color: '#71717a' }}>
               {r.age} years · {r.medicalCondition}
             </p>
@@ -73,13 +78,12 @@ export default function SelectedMatchCard({
             <p className="text-xs mb-1" style={{ color: '#71717a' }}>
               Final Priority
             </p>
-            <p
-              className="text-2xl font-bold tabular-nums"
-              style={{ color: '#10b981' }}
-            >
+            <p className="text-2xl font-bold tabular-nums" style={{ color: '#10b981' }}>
               {r.finalScore.toFixed(1)}
             </p>
-            <p className="text-xs" style={{ color: '#a1a1aa' }}>out of 100</p>
+            <p className="text-xs" style={{ color: '#a1a1aa' }}>
+              out of 100
+            </p>
           </div>
           <div
             className="rounded-xl px-3 py-3 text-center"
@@ -91,13 +95,12 @@ export default function SelectedMatchCard({
             <p className="text-xs mb-1" style={{ color: '#71717a' }}>
               AI Confidence
             </p>
-            <p
-              className="text-2xl font-bold tabular-nums"
-              style={{ color: '#8b5cf6' }}
-            >
+            <p className="text-2xl font-bold tabular-nums" style={{ color: '#8b5cf6' }}>
               {r.aiConfidence}%
             </p>
-            <p className="text-xs" style={{ color: '#a1a1aa' }}>match certainty</p>
+            <p className="text-xs" style={{ color: '#a1a1aa' }}>
+              match certainty
+            </p>
           </div>
         </div>
 
@@ -119,7 +122,9 @@ export default function SelectedMatchCard({
                   <Icon size={12} style={{ color: item.color }} />
                   <span>{item.label}</span>
                 </div>
-                <span className="font-semibold" style={{ color: '#09090b' }}>{item.value}</span>
+                <span className="font-semibold" style={{ color: '#09090b' }}>
+                  {item.value}
+                </span>
               </div>
             );
           })}

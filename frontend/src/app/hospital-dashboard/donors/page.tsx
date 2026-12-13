@@ -9,14 +9,8 @@ import { Users, RefreshCw } from 'lucide-react';
 export default function DonorsPage() {
   const { profile, role } = useAuth();
   const isAdmin = role === 'hospital_admin';
-  const {
-    donors,
-    loading,
-    loadData,
-    handleRegisterDonor,
-    handleApproveDonor,
-    handleRejectDonor,
-  } = useDashboard();
+  const { donors, loading, loadData, handleRegisterDonor, handleApproveDonor, handleRejectDonor } =
+    useDashboard();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [donorName, setDonorName] = useState('');
@@ -53,17 +47,18 @@ export default function DonorsPage() {
 
   const hospitalName = profile?.hospital_name || 'Apollo Hospitals, Chennai';
   const { searchQuery } = useDashboard();
-  const hospitalDonors = donors.filter(d => d.hospital === hospitalName);
-  
-  const filteredDonors = hospitalDonors.filter(d => 
-    !searchQuery ||
-    d.name?.toLowerCase()?.includes(searchQuery.toLowerCase()) ||
-    d.organ?.toLowerCase()?.includes(searchQuery.toLowerCase()) ||
-    d.bloodGroup?.toLowerCase()?.includes(searchQuery.toLowerCase())
+  const hospitalDonors = donors.filter((d) => d.hospital === hospitalName);
+
+  const filteredDonors = hospitalDonors.filter(
+    (d) =>
+      !searchQuery ||
+      d.name?.toLowerCase()?.includes(searchQuery.toLowerCase()) ||
+      d.organ?.toLowerCase()?.includes(searchQuery.toLowerCase()) ||
+      d.bloodGroup?.toLowerCase()?.includes(searchQuery.toLowerCase())
   );
 
-  const pendingDonors = filteredDonors.filter(d => d.status === 'pending');
-  const verifiedDonors = filteredDonors.filter(d => d.status === 'verified');
+  const pendingDonors = filteredDonors.filter((d) => d.status === 'pending');
+  const verifiedDonors = filteredDonors.filter((d) => d.status === 'verified');
 
   if (loading && donors.length === 0) {
     return (
@@ -79,8 +74,10 @@ export default function DonorsPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-            style={{ background: 'rgba(14,165,233,0.1)', border: '1px solid rgba(14,165,233,0.2)' }}>
+          <div
+            className="w-10 h-10 rounded-xl flex items-center justify-center"
+            style={{ background: 'rgba(14,165,233,0.1)', border: '1px solid rgba(14,165,233,0.2)' }}
+          >
             <Users size={20} style={{ color: '#0ea5e9' }} />
           </div>
           <div>
@@ -122,7 +119,9 @@ export default function DonorsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
           <div className="w-full max-w-lg bg-white rounded-2xl border border-black/10 shadow-2xl p-6 relative overflow-hidden transition-all transform scale-100">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold" style={{ color: '#09090b' }}>Register New Donor</h3>
+              <h3 className="text-lg font-bold" style={{ color: '#09090b' }}>
+                Register New Donor
+              </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="text-gray-400 hover:text-gray-600 font-bold text-sm"
@@ -131,12 +130,15 @@ export default function DonorsPage() {
               </button>
             </div>
             <p className="text-xs text-muted-foreground mb-4">
-              Add a new organ donor to the registry. The donor record will be saved in Supabase as pending verification.
+              Add a new organ donor to the registry. The donor record will be saved in Supabase as
+              pending verification.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>Full Name</label>
+                <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>
+                  Full Name
+                </label>
                 <input
                   type="text"
                   required
@@ -149,7 +151,9 @@ export default function DonorsPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>Age</label>
+                  <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>
+                    Age
+                  </label>
                   <input
                     type="number"
                     required
@@ -162,14 +166,18 @@ export default function DonorsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>Blood Group</label>
+                  <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>
+                    Blood Group
+                  </label>
                   <select
                     value={donorBloodGroup}
                     onChange={(e) => setDonorBloodGroup(e.target.value)}
                     className="input-field"
                   >
-                    {['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].map(bg => (
-                      <option key={bg} value={bg}>{bg}</option>
+                    {['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].map((bg) => (
+                      <option key={bg} value={bg}>
+                        {bg}
+                      </option>
                     ))}
                   </select>
                 </div>
@@ -177,33 +185,43 @@ export default function DonorsPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>Organ to Donate</label>
+                  <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>
+                    Organ to Donate
+                  </label>
                   <select
                     value={donorOrgan}
                     onChange={(e) => setDonorOrgan(e.target.value)}
                     className="input-field"
                   >
-                    {['Kidney', 'Liver', 'Heart', 'Lung', 'Pancreas'].map(o => (
-                      <option key={o} value={o}>{o}</option>
+                    {['Kidney', 'Liver', 'Heart', 'Lung', 'Pancreas'].map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>Smoking Status</label>
+                  <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>
+                    Smoking Status
+                  </label>
                   <select
                     value={donorSmokingStatus}
                     onChange={(e) => setDonorSmokingStatus(e.target.value)}
                     className="input-field"
                   >
-                    {['Non-smoker', 'Former smoker', 'Current smoker'].map(s => (
-                      <option key={s} value={s}>{s}</option>
+                    {['Non-smoker', 'Former smoker', 'Current smoker'].map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
                     ))}
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>Medical Conditions</label>
+                <label className="block text-xs font-semibold mb-1" style={{ color: '#3f3f46' }}>
+                  Medical Conditions
+                </label>
                 <input
                   type="text"
                   placeholder="None / Mild Hypertension / etc."

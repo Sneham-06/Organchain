@@ -2,7 +2,6 @@ import React from 'react';
 import { User, Droplets, Heart, Building2, CheckCircle2 } from 'lucide-react';
 import Icon from '@/components/ui/AppIcon';
 
-
 export default function DonorProfileCard({ donor }: { donor: any }) {
   // Gracefully fallback for missing/unmapped fields
   const displayDonor = {
@@ -17,7 +16,10 @@ export default function DonorProfileCard({ donor }: { donor: any }) {
     bmi: donor?.bmi || '22.4',
     gfr: donor?.gfr || '94 mL/min',
     hlaType: donor?.hlaType || 'A2, B7, DR4',
-    verifiedAt: donor?.verifiedAt || donor?.verified_at ? new Date(donor.verified_at || donor.verifiedAt).toISOString().split('T')[0] : 'Pending',
+    verifiedAt:
+      donor?.verifiedAt || donor?.verified_at
+        ? new Date(donor.verified_at || donor.verifiedAt).toISOString().split('T')[0]
+        : 'Pending',
     txHash: donor?.txHash || donor?.tx_hash || 'Pending On-Chain',
   };
   return (
@@ -51,8 +53,12 @@ export default function DonorProfileCard({ donor }: { donor: any }) {
             <User size={22} className="text-white" />
           </div>
           <div>
-            <h2 className="text-base font-bold" style={{ color: '#e2eaf8' }}>{displayDonor?.name}</h2>
-            <p className="text-xs" style={{ color: 'rgba(107, 138, 173, 0.7)' }}>Verified Donor</p>
+            <h2 className="text-base font-bold" style={{ color: '#e2eaf8' }}>
+              {displayDonor?.name}
+            </h2>
+            <p className="text-xs" style={{ color: 'rgba(107, 138, 173, 0.7)' }}>
+              Verified Donor
+            </p>
           </div>
           <span
             className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold"
@@ -66,11 +72,16 @@ export default function DonorProfileCard({ donor }: { donor: any }) {
             Verified
           </span>
         </div>
- 
+
         {/* Stats grid */}
         <div className="grid grid-cols-2 gap-3 mb-4">
           {[
-            { icon: Droplets, label: 'Blood Group', value: displayDonor?.bloodGroup, highlight: true },
+            {
+              icon: Droplets,
+              label: 'Blood Group',
+              value: displayDonor?.bloodGroup,
+              highlight: true,
+            },
             { icon: Heart, label: 'Organ', value: displayDonor?.organ, highlight: false },
             { icon: User, label: 'Age', value: `${displayDonor?.age} years`, highlight: false },
             { icon: Building2, label: 'BMI', value: displayDonor?.bmi, highlight: false },
@@ -87,7 +98,10 @@ export default function DonorProfileCard({ donor }: { donor: any }) {
               >
                 <div className="flex items-center gap-1.5 mb-1">
                   <Icon size={12} style={{ color: 'rgba(107, 138, 173, 0.6)' }} />
-                  <span className="text-xs font-medium" style={{ color: 'rgba(107, 138, 173, 0.7)' }}>
+                  <span
+                    className="text-xs font-medium"
+                    style={{ color: 'rgba(107, 138, 173, 0.7)' }}
+                  >
                     {item?.label}
                   </span>
                 </div>
@@ -101,7 +115,7 @@ export default function DonorProfileCard({ donor }: { donor: any }) {
             );
           })}
         </div>
- 
+
         {/* Details list */}
         <div className="space-y-1.5">
           {[
@@ -117,18 +131,24 @@ export default function DonorProfileCard({ donor }: { donor: any }) {
               style={{ borderBottom: '1px solid rgba(0, 212, 255, 0.06)' }}
             >
               <span style={{ color: 'rgba(107, 138, 173, 0.7)' }}>{row?.label}</span>
-              <span className="font-semibold" style={{ color: '#e2eaf8' }}>{row?.value}</span>
+              <span className="font-semibold" style={{ color: '#e2eaf8' }}>
+                {row?.value}
+              </span>
             </div>
           ))}
         </div>
- 
+
         {/* Tx hash */}
         <div
           className="mt-4 pt-3 flex items-center gap-2"
           style={{ borderTop: '1px solid rgba(0, 212, 255, 0.08)' }}
         >
           <CheckCircle2 size={12} style={{ color: '#00ff88' }} />
-          <span className="text-xs font-mono truncate max-w-[180px]" style={{ color: 'rgba(0, 212, 255, 0.6)' }} title={displayDonor?.txHash}>
+          <span
+            className="text-xs font-mono truncate max-w-[180px]"
+            style={{ color: 'rgba(0, 212, 255, 0.6)' }}
+            title={displayDonor?.txHash}
+          >
             {displayDonor?.txHash}
           </span>
           <span className="text-xs ml-auto font-mono" style={{ color: 'rgba(107, 138, 173, 0.5)' }}>

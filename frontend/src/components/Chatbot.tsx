@@ -23,7 +23,7 @@ export default function Chatbot() {
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Auto scroll to bottom when new messages arrive
@@ -38,7 +38,7 @@ export default function Chatbot() {
 
     const userMessage: ChatMessage = { role: 'user', content: text };
     const updatedMessages = [...messages, userMessage];
-    
+
     setMessages(updatedMessages);
     setInput('');
     setIsLoading(true);
@@ -48,18 +48,16 @@ export default function Chatbot() {
       const apiResponse = await sendChatMessage(
         updatedMessages.filter((_, idx) => idx > 0 || updatedMessages[0].role === 'user')
       );
-      
-      setMessages((prev) => [
-        ...prev,
-        { role: 'assistant', content: apiResponse.content },
-      ]);
+
+      setMessages((prev) => [...prev, { role: 'assistant', content: apiResponse.content }]);
     } catch (error) {
       console.error('Chatbot request failed:', error);
       setMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
-          content: '❌ **Connection Error:** I was unable to reach the API server. Please make sure the backend server is running and try again.',
+          content:
+            '❌ **Connection Error:** I was unable to reach the API server. Please make sure the backend server is running and try again.',
         },
       ]);
     } finally {
@@ -77,7 +75,7 @@ export default function Chatbot() {
     const lines = content.split('\n');
     return lines.map((line, i) => {
       let text = line;
-      
+
       // Handle list items
       const isBullet = text.trim().startsWith('- ') || text.trim().startsWith('* ');
       if (isBullet) {
@@ -101,14 +99,20 @@ export default function Chatbot() {
 
       if (isBullet) {
         return (
-          <li key={i} className="ml-4 list-disc text-xs md:text-sm mb-1 leading-relaxed text-slate-700 dark:text-zinc-300">
+          <li
+            key={i}
+            className="ml-4 list-disc text-xs md:text-sm mb-1 leading-relaxed text-slate-700 dark:text-zinc-300"
+          >
             {elements}
           </li>
         );
       }
 
       return (
-        <p key={i} className="text-xs md:text-sm mb-1.5 leading-relaxed text-slate-700 dark:text-zinc-300 break-words">
+        <p
+          key={i}
+          className="text-xs md:text-sm mb-1.5 leading-relaxed text-slate-700 dark:text-zinc-300 break-words"
+        >
           {elements}
         </p>
       );
@@ -196,7 +200,10 @@ export default function Chatbot() {
 
           {/* Quick Suggestions (Rendered only if chat hasn't grown too long) */}
           {messages.length < 5 && (
-            <div className="px-4 py-2 flex flex-wrap gap-1.5" style={{ borderTop: '1px solid var(--dash-border)' }}>
+            <div
+              className="px-4 py-2 flex flex-wrap gap-1.5"
+              style={{ borderTop: '1px solid var(--dash-border)' }}
+            >
               {SUGGESTIONS.map((sug, idx) => (
                 <button
                   key={idx}

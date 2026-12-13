@@ -9,8 +9,8 @@ export function useRole() {
   return {
     role,
     loading,
-    isAdmin:  role === 'hospital_admin',
+    isAdmin: role === 'hospital_admin',
     isDoctor: role === 'doctor',
-    hasRole:  role !== null,
+    hasRole: role !== null,
   };
 }

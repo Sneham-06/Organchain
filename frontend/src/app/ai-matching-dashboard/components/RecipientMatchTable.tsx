@@ -19,15 +19,12 @@ function ScoreBar({ value, color }: { value: number; color: string }) {
           style={{ width: `${value}%` }}
         />
       </div>
-      <span className="text-xs font-bold tabular-nums text-foreground w-8 text-right">
-        {value}
-      </span>
+      <span className="text-xs font-bold tabular-nums text-foreground w-8 text-right">{value}</span>
     </div>
   );
 }
 
-const sortedByScore = (rs: Recipient[]) =>
-  [...rs].sort((a, b) => b.finalScore - a.finalScore);
+const sortedByScore = (rs: Recipient[]) => [...rs].sort((a, b) => b.finalScore - a.finalScore);
 
 export default function RecipientMatchTable({
   recipients,
@@ -40,9 +37,7 @@ export default function RecipientMatchTable({
     <div className="card overflow-hidden">
       <div className="flex items-center justify-between px-5 py-4 border-b border-border">
         <div>
-          <h2 className="text-base font-semibold text-foreground">
-            Recipient Match Rankings
-          </h2>
+          <h2 className="text-base font-semibold text-foreground">Recipient Match Rankings</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             {recipients.length} compatible recipients — ranked by AI priority score
           </p>
@@ -89,7 +84,8 @@ export default function RecipientMatchTable({
                   className={[
                     'cursor-pointer transition-colors duration-100',
                     isSelected
-                      ? 'bg-brand-light/50 dark:bg-brand-primary/5 border-l-2 border-l-primary' :'table-row-hover',
+                      ? 'bg-brand-light/50 dark:bg-brand-primary/5 border-l-2 border-l-primary'
+                      : 'table-row-hover',
                   ].join(' ')}
                 >
                   <td className="px-4 py-3">
@@ -105,9 +101,7 @@ export default function RecipientMatchTable({
                   </td>
                   <td className="px-4 py-3">
                     <div>
-                      <p className="font-semibold text-foreground whitespace-nowrap">
-                        {r.name}
-                      </p>
+                      <p className="font-semibold text-foreground whitespace-nowrap">{r.name}</p>
                       <p className="text-xs text-muted-foreground">
                         {r.age} yrs · {r.medicalCondition.substring(0, 28)}
                         {r.medicalCondition.length > 28 ? '…' : ''}
@@ -135,7 +129,8 @@ export default function RecipientMatchTable({
                         r.urgencyScore >= 90
                           ? 'bg-danger'
                           : r.urgencyScore >= 70
-                          ? 'bg-warning' :'bg-muted-foreground'
+                            ? 'bg-warning'
+                            : 'bg-muted-foreground'
                       }
                     />
                   </td>
@@ -150,7 +145,8 @@ export default function RecipientMatchTable({
                           r.finalScore >= 90
                             ? 'text-success'
                             : r.finalScore >= 75
-                            ? 'text-warning' :'text-muted-foreground',
+                              ? 'text-warning'
+                              : 'text-muted-foreground',
                         ].join(' ')}
                       >
                         {r.finalScore.toFixed(1)}
@@ -180,8 +176,8 @@ export default function RecipientMatchTable({
 
       <div className="px-5 py-3 bg-muted/20 border-t border-border">
         <p className="text-xs text-muted-foreground">
-          Click a row to select a recipient and view their score breakdown below.
-          The AI recommendation is highlighted with ★.
+          Click a row to select a recipient and view their score breakdown below. The AI
+          recommendation is highlighted with ★.
         </p>
       </div>
     </div>

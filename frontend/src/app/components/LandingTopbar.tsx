@@ -41,8 +41,18 @@ export default function LandingTopbar() {
             style={{ background: 'linear-gradient(135deg, #0ea5e9, #8b5cf6)' }}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7l-9-5z" fill="white" fillOpacity="0.9" />
-              <path d="M9 12l2 2 4-4" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7l-9-5z"
+                fill="white"
+                fillOpacity="0.9"
+              />
+              <path
+                d="M9 12l2 2 4-4"
+                stroke="white"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </div>
           <span className="font-bold text-lg tracking-tight" style={{ color: '#fafafa' }}>
@@ -58,8 +68,14 @@ export default function LandingTopbar() {
               href={link.href}
               className="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-150"
               style={{ color: '#d4d4d8' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#fafafa'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = '#d4d4d8'; (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.color = '#fafafa';
+                (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)';
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.color = '#d4d4d8';
+                (e.currentTarget as HTMLElement).style.background = 'transparent';
+              }}
             >
               {link.label}
             </a>
@@ -72,16 +88,30 @@ export default function LandingTopbar() {
             href="/login"
             className="text-sm font-medium transition-colors"
             style={{ color: '#d4d4d8' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#fafafa'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = '#d4d4d8'; }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.color = '#fafafa';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.color = '#d4d4d8';
+            }}
           >
             Sign In
           </Link>
-          <Link href="/login"
+          <Link
+            href="/login"
             className="text-sm font-semibold px-5 py-2.5 rounded-lg transition-all duration-200"
-            style={{ background: '#fafafa', color: '#09090b', boxShadow: '0 2px 10px rgba(255,255,255,0.1)' }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#e4e4e7'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#fafafa'; }}>
+            style={{
+              background: '#fafafa',
+              color: '#09090b',
+              boxShadow: '0 2px 10px rgba(255,255,255,0.1)',
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.background = '#e4e4e7';
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.background = '#fafafa';
+            }}
+          >
             Hospital Login
           </Link>
         </div>
@@ -122,9 +152,11 @@ export default function LandingTopbar() {
             >
               Sign In
             </Link>
-            <Link href="/login"
+            <Link
+              href="/login"
               className="flex justify-center w-full px-4 py-3 rounded-lg text-sm font-bold"
-              style={{ background: '#fafafa', color: '#09090b' }}>
+              style={{ background: '#fafafa', color: '#09090b' }}
+            >
               Hospital Login
             </Link>
           </div>

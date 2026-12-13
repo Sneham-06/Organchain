@@ -2,10 +2,16 @@ import React from 'react';
 import { CheckCircle2, Clock, XCircle, AlertTriangle, Zap } from 'lucide-react';
 import Icon from '@/components/ui/AppIcon';
 
-
 type BadgeVariant =
   | 'verified'
-  | 'pending' |'rejected' |'critical' |'high' |'medium' |'low' |'matched' |'in-transit';
+  | 'pending'
+  | 'rejected'
+  | 'critical'
+  | 'high'
+  | 'medium'
+  | 'low'
+  | 'matched'
+  | 'in-transit';
 
 interface StatusBadgeProps {
   variant: BadgeVariant;
@@ -15,7 +21,11 @@ interface StatusBadgeProps {
 
 const config: Record<
   BadgeVariant,
-  { className: string; icon: React.ComponentType<{ size: number; className?: string }>; defaultLabel: string }
+  {
+    className: string;
+    icon: React.ComponentType<{ size: number; className?: string }>;
+    defaultLabel: string;
+  }
 > = {
   verified: {
     className: 'badge-verified',
@@ -66,17 +76,15 @@ const config: Record<
   },
 };
 
-export default function StatusBadge({
-  variant,
-  label,
-  showIcon = true,
-}: StatusBadgeProps) {
+export default function StatusBadge({ variant, label, showIcon = true }: StatusBadgeProps) {
   const badgeConfig = config[variant] || config.pending;
   const { className, icon: Icon, defaultLabel } = badgeConfig;
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${className}`}>
+    <span
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${className}`}
+    >
       {showIcon && <Icon size={11} className="flex-shrink-0" />}
-      <span>{label ? (label.charAt(0).toUpperCase() + label.slice(1)) : defaultLabel}</span>
+      <span>{label ? label.charAt(0).toUpperCase() + label.slice(1) : defaultLabel}</span>
     </span>
   );
 }

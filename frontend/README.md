@@ -59,7 +59,7 @@ This project uses Tailwind CSS for styling with the following features:
 
 - `npm run dev` - Start development server on port 4028
 - `npm run build` - Build the application for production
-- `npm run start` - Start the development server
+- `npm run start` - Start the production server (run `npm run build` first)
 - `npm run serve` - Start the production server
 - `npm run lint` - Run ESLint to check code quality
 - `npm run lint:fix` - Fix ESLint issues automatically
@@ -67,11 +67,17 @@ This project uses Tailwind CSS for styling with the following features:
 
 ## 📱 Deployment
 
-Build the application for production:
+Set the production values from `.env.example` in your hosting provider. `NEXT_PUBLIC_API_URL`
+must point to the deployed backend API, including `/api`. Then build and start the application:
 
   ```bash
   npm run build
+  npm run start
   ```
+
+The frontend and backend are separate services. Configure the backend's `FRONTEND_URL` (and
+`CORS_ALLOWED_ORIGINS` for any additional origins) to the exact frontend origin. Apply
+`database/schema.sql` and the required SQL updates to Supabase before using live records.
 
 ## 📚 Learn More
 

@@ -20,21 +20,28 @@ const app = express();
 
 // ── Security & Parsing ──────────────────────────────────────
 app.use(helmet());
-const allowedOrigins = [
-  'http://localhost:4028',
-  'http://127.0.0.1:4028',
-  'http://localhost:3000',
-  'http://127.0.0.1:3000',
-  'https://organchain9572.builtwithrocket.new'
-];
+const allowedOrigins = new Set(
+  [process.env.FRONTEND_URL, process.env.CORS_ALLOWED_ORIGINS]
+    .filter(Boolean)
+    .flatMap((value) => value!.split(','))
+    .map((origin) => origin.trim().replace(/\/$/, ''))
+    .filter(Boolean),
+);
+
+if (process.env.NODE_ENV !== 'production') {
+  [
+    'http://localhost:4028',
+    'http://127.0.0.1:4028',
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+  ].forEach((origin) => allowedOrigins.add(origin));
+}
 
 app.use(cors({
   origin: (origin, callback) => {
     if (
       !origin ||
-      allowedOrigins.includes(origin) ||
-      origin.endsWith('.builtwithrocket.new') ||
-      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+      allowedOrigins.has(origin)
     ) {
       callback(null, true);
     } else {

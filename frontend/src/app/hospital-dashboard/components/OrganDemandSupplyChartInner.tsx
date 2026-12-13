@@ -17,7 +17,15 @@ interface ChartDataItem {
   Demand: number;
 }
 
-function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) {
+function CustomTooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: any[];
+  label?: string;
+}) {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-white/95 border border-zinc-100 rounded-xl p-3 shadow-lg text-xs z-50">
@@ -33,41 +41,56 @@ function CustomTooltip({ active, payload, label }: { active?: boolean; payload?:
   );
 }
 
-export default function OrganDemandSupplyChartInner({ donors, recipients }: { donors: any[]; recipients: any[] }) {
+export default function OrganDemandSupplyChartInner({
+  donors,
+  recipients,
+}: {
+  donors: any[];
+  recipients: any[];
+}) {
   const organsList = ['Kidney', 'Liver', 'Heart', 'Lung', 'Pancreas'];
 
   // Count donors by organ
   const supplyCounts = (donors ?? [])
-    .filter(d => d.status === 'verified')
-    .reduce((acc, d) => {
-      acc[d.organ] = (acc[d.organ] || 0) + 1;
-      return acc;
-    }, {} as Record<string, number>);
+    .filter((d) => d.status === 'verified')
+    .reduce(
+      (acc, d) => {
+        acc[d.organ] = (acc[d.organ] || 0) + 1;
+        return acc;
+      },
+      {} as Record<string, number>
+    );
 
   // Count recipients by organ
   const demandCounts = (recipients ?? [])
-    .filter(r => r.status === 'verified')
-    .reduce((acc, r) => {
-      const organ = r.requiredOrgan;
-      acc[organ] = (acc[organ] || 0) + 1;
-      return acc;
-    }, {} as Record<string, number>);
+    .filter((r) => r.status === 'verified')
+    .reduce(
+      (acc, r) => {
+        const organ = r.requiredOrgan;
+        acc[organ] = (acc[organ] || 0) + 1;
+        return acc;
+      },
+      {} as Record<string, number>
+    );
 
-  const data: ChartDataItem[] = organsList.map(organ => ({
+  const data: ChartDataItem[] = organsList.map((organ) => ({
     organ,
     Supply: supplyCounts[organ] || 0,
     Demand: demandCounts[organ] || 0,
   }));
 
-  const hasData = data.some(d => d.Supply > 0 || d.Demand > 0);
+  const hasData = data.some((d) => d.Supply > 0 || d.Demand > 0);
 
   return (
-    <div className="bg-white rounded-xl border p-5 flex flex-col h-full" style={{ borderColor: 'rgba(0,0,0,0.06)' }}>
+    <div
+      className="bg-white rounded-xl border p-5 flex flex-col h-full"
+      style={{ borderColor: 'rgba(0,0,0,0.06)' }}
+    >
       <div className="mb-4">
-        <h2 className="text-sm font-semibold text-zinc-900 mb-0.5">
-          Organ Demand vs Supply
-        </h2>
-        <p className="text-xs text-zinc-500">Comparison of verified recipients (Demand) vs verified donors (Supply)</p>
+        <h2 className="text-sm font-semibold text-zinc-900 mb-0.5">Organ Demand vs Supply</h2>
+        <p className="text-xs text-zinc-500">
+          Comparison of verified recipients (Demand) vs verified donors (Supply)
+        </p>
       </div>
 
       {!hasData ? (
@@ -103,8 +126,20 @@ export default function OrganDemandSupplyChartInner({ donors, recipients }: { do
                   <span className="text-xs text-zinc-600 font-semibold">{value}</span>
                 )}
               />
-              <Bar dataKey="Demand" name="Demand (Recipients)" fill="#ff4d6d" radius={[4, 4, 0, 0]} barSize={12} />
-              <Bar dataKey="Supply" name="Supply (Donors)" fill="#22d3ee" radius={[4, 4, 0, 0]} barSize={12} />
+              <Bar
+                dataKey="Demand"
+                name="Demand (Recipients)"
+                fill="#ff4d6d"
+                radius={[4, 4, 0, 0]}
+                barSize={12}
+              />
+              <Bar
+                dataKey="Supply"
+                name="Supply (Donors)"
+                fill="#22d3ee"
+                radius={[4, 4, 0, 0]}
+                barSize={12}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -40,8 +40,7 @@ function CustomTooltip({
       <p className="font-semibold text-foreground mb-1">{label}</p>
       {payload.map((p, i) => (
         <p key={`tp-${i}`} className="text-muted-foreground">
-          Score:{' '}
-          <span className="font-bold text-foreground tabular-nums">{p.value}</span>
+          Score: <span className="font-bold text-foreground tabular-nums">{p.value}</span>
           /100
         </p>
       ))}
@@ -90,9 +89,7 @@ export default function ScoreBreakdownChartInner({ recipient: r }: Props) {
     <div className="card p-5">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-base font-semibold text-foreground">
-            Score Breakdown — {r.name}
-          </h2>
+          <h2 className="text-base font-semibold text-foreground">Score Breakdown — {r.name}</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             AI-computed dimension scores for this recipient
           </p>
@@ -111,15 +108,8 @@ export default function ScoreBreakdownChartInner({ recipient: r }: Props) {
             Score Comparison
           </p>
           <ResponsiveContainer width="100%" height={200}>
-            <BarChart
-              data={barData}
-              margin={{ top: 0, right: 8, left: -20, bottom: 0 }}
-            >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke="var(--border)"
-                vertical={false}
-              />
+            <BarChart data={barData} margin={{ top: 0, right: 8, left: -20, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
               <XAxis
                 dataKey="name"
                 tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }}
@@ -181,9 +171,7 @@ export default function ScoreBreakdownChartInner({ recipient: r }: Props) {
               <span className={['w-2 h-2 rounded-full', item.color].join(' ')} />
               <span className="text-xs text-muted-foreground">{item.label}</span>
             </div>
-            <p className="text-xl font-bold tabular-nums text-foreground">
-              {item.value}
-            </p>
+            <p className="text-xl font-bold tabular-nums text-foreground">{item.value}</p>
             <div className="h-1 bg-muted rounded-full mt-1 overflow-hidden">
               <div
                 className={['h-full rounded-full score-bar', item.color].join(' ')}

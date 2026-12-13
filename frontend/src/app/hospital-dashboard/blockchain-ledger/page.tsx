@@ -7,18 +7,21 @@ import { Link2, RefreshCw } from 'lucide-react';
 export default function BlockchainLedgerPage() {
   const { transactions, blockHeight, loading, loadData, searchQuery } = useDashboard();
 
-  const filteredTransactions = transactions.filter(tx =>
-    !searchQuery ||
-    tx.entity?.toLowerCase()?.includes(searchQuery.toLowerCase()) ||
-    tx.type?.toLowerCase()?.includes(searchQuery.toLowerCase()) ||
-    tx.hash?.toLowerCase()?.includes(searchQuery.toLowerCase())
+  const filteredTransactions = transactions.filter(
+    (tx) =>
+      !searchQuery ||
+      tx.entity?.toLowerCase()?.includes(searchQuery.toLowerCase()) ||
+      tx.type?.toLowerCase()?.includes(searchQuery.toLowerCase()) ||
+      tx.hash?.toLowerCase()?.includes(searchQuery.toLowerCase())
   );
 
   if (loading && transactions.length === 0) {
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center gap-3">
         <RefreshCw className="animate-spin text-primary" size={32} />
-        <p className="text-sm text-muted-foreground animate-pulse">Synchronizing ledger blocks...</p>
+        <p className="text-sm text-muted-foreground animate-pulse">
+          Synchronizing ledger blocks...
+        </p>
       </div>
     );
   }
@@ -28,8 +31,10 @@ export default function BlockchainLedgerPage() {
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-            style={{ background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.2)' }}>
+          <div
+            className="w-10 h-10 rounded-xl flex items-center justify-center"
+            style={{ background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.2)' }}
+          >
             <Link2 size={20} style={{ color: '#34d399' }} />
           </div>
           <div>
@@ -37,16 +42,27 @@ export default function BlockchainLedgerPage() {
               Blockchain Transaction Ledger
             </h1>
             <p className="text-xs text-muted-foreground">
-              Cryptographically verified audit trail for all organ verification and allocation events
+              Cryptographically verified audit trail for all organ verification and allocation
+              events
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full"
-            style={{ background: 'rgba(52,211,153,0.05)', border: '1px solid rgba(52,211,153,0.15)' }}>
-            <span className="w-1.5 h-1.5 rounded-full pulse-dot" style={{ background: '#34d399' }} />
-            <span className="text-xs font-semibold" style={{ color: '#34d399' }}>Active Block #{blockHeight.toLocaleString()}</span>
+          <div
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full"
+            style={{
+              background: 'rgba(52,211,153,0.05)',
+              border: '1px solid rgba(52,211,153,0.15)',
+            }}
+          >
+            <span
+              className="w-1.5 h-1.5 rounded-full pulse-dot"
+              style={{ background: '#34d399' }}
+            />
+            <span className="text-xs font-semibold" style={{ color: '#34d399' }}>
+              Active Block #{blockHeight.toLocaleString()}
+            </span>
           </div>
           <button
             onClick={loadData}

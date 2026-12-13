@@ -13,16 +13,14 @@ export async function updateSession(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value),
-          );
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
           supabaseResponse = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options),
+            supabaseResponse.cookies.set(name, value, options)
           );
         },
       },
-    },
+    }
   );
 
   // Refresh session — wrapped in try/catch so bad/dummy keys fail safe
@@ -37,10 +35,8 @@ export async function updateSession(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
   const isProtected =
-    pathname.startsWith('/hospital-dashboard') ||
-    pathname.startsWith('/ai-matching-dashboard');
-  const isAuthPage =
-    pathname.startsWith('/login') || pathname.startsWith('/register');
+    pathname.startsWith('/hospital-dashboard') || pathname.startsWith('/ai-matching-dashboard');
+  const isAuthPage = pathname.startsWith('/login') || pathname.startsWith('/register');
 
   // Not logged in + trying to access protected route → redirect to login
   if (!user && isProtected) {
@@ -58,4 +54,3 @@ export async function updateSession(request: NextRequest) {
 
   return supabaseResponse;
 }
-

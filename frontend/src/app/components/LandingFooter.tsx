@@ -15,8 +15,18 @@ export default function LandingFooter() {
                 style={{ background: 'linear-gradient(135deg, #0ea5e9, #8b5cf6)' }}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7l-9-5z" fill="white" fillOpacity="0.9" />
-                  <path d="M9 12l2 2 4-4" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7l-9-5z"
+                    fill="white"
+                    fillOpacity="0.9"
+                  />
+                  <path
+                    d="M9 12l2 2 4-4"
+                    stroke="white"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </div>
               <span className="font-bold text-lg text-white">
@@ -24,8 +34,8 @@ export default function LandingFooter() {
               </span>
             </div>
             <p className="text-sm leading-relaxed max-w-sm mb-6" style={{ color: '#a1a1aa' }}>
-              Connecting organ donors with recipients through AI-powered compatibility matching
-              and immutable blockchain verification. Every allocation, secured and auditable.
+              Connecting organ donors with recipients through AI-powered compatibility matching and
+              immutable blockchain verification. Every allocation, secured and auditable.
             </p>
             {/* Trust badges */}
             <div className="flex items-center gap-2 flex-wrap">
