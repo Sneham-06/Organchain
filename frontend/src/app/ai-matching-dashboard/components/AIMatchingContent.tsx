@@ -139,6 +139,7 @@ export default function AIMatchingContent() {
   const [approvedTx, setApprovedTx] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [demoMode, setDemoMode] = useState(false);
+  const [dataError, setDataError] = useState<string | null>(null);
   const [blockHeight, setBlockHeight] = useState(4821093);
 
   // AI Matching Weights State
@@ -172,6 +173,7 @@ export default function AIMatchingContent() {
   const loadMatchingData = async (forceReanalyze = false) => {
     try {
       setLoading(true);
+      setDataError(null);
 
       const currentHospital = profile?.hospital_name || 'Apollo Hospitals, Chennai';
 
@@ -189,6 +191,9 @@ export default function AIMatchingContent() {
       }
 
       if (!targetDonorId) {
+        if (process.env.NODE_ENV === 'production') {
+          throw new Error('No verified donors are available for matching.');
+        }
         targetDonorId = 'vd-001';
       }
 
@@ -207,6 +212,13 @@ export default function AIMatchingContent() {
           throw new Error('Donor fetch failed');
         }
       } catch (err) {
+        if (process.env.NODE_ENV === 'production') {
+          setDemoMode(false);
+          setDonor(null);
+          setRecipientsList([]);
+          setDataError(err instanceof Error ? err.message : 'Could not load live donor data.');
+          return;
+        }
         console.warn('Backend API offline, using premium demo fallback donor');
         const mockDonor = {
           id: 'vd-001',
@@ -352,6 +364,12 @@ export default function AIMatchingContent() {
       }
     } catch (err: any) {
       console.error(err);
+      if (process.env.NODE_ENV === 'production') {
+        setDemoMode(false);
+        setDonor(null);
+        setRecipientsList([]);
+        setDataError(err instanceof Error ? err.message : 'Could not load live matching data.');
+      }
       toast.error('Failed to load matching candidates');
     } finally {
       setLoading(false);
@@ -425,6 +443,11 @@ export default function AIMatchingContent() {
   return (
     <div className="space-y-6">
       {/* Header */}
+      {dataError && (
+        <div className="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
+          <strong>Live matching data unavailable.</strong> {dataError}
+        </div>
+      )}
       {demoMode && (
         <div className="flex items-start gap-3 px-5 py-4 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 text-amber-800 dark:text-amber-200 shadow-sm">
           <span className="w-2 h-2 rounded-full animate-pulse mt-1.5 bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)] flex-shrink-0" />

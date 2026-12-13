@@ -199,7 +199,7 @@ function PasswordStrengthBar({ password }: { password: string }) {
 // ── Main ────────────────────────────────────────────────────
 export default function SettingsPage() {
   const { profile, user, signOut } = useAuth();
-  const { demoMode, loadData } = useDashboard();
+  const { demoMode, dataError, loadData } = useDashboard();
   const supabase = createClient();
 
   // Profile — auto-populated from auth session
@@ -674,16 +674,20 @@ export default function SettingsPage() {
         >
           <div
             className="flex items-center gap-2 text-xs font-semibold"
-            style={{ color: demoMode ? '#fbbf24' : '#34d399' }}
+            style={{ color: dataError ? '#f87171' : demoMode ? '#fbbf24' : '#34d399' }}
           >
             <span
               className="w-2 h-2 rounded-full"
               style={{
-                background: demoMode ? '#fbbf24' : '#34d399',
-                boxShadow: `0 0 6px ${demoMode ? '#fbbf24' : '#34d399'}`,
+                background: dataError ? '#f87171' : demoMode ? '#fbbf24' : '#34d399',
+                boxShadow: `0 0 6px ${dataError ? '#f87171' : demoMode ? '#fbbf24' : '#34d399'}`,
               }}
             />
-            {demoMode ? 'Demo Mode (Offline)' : 'Connected'}
+            {dataError
+              ? `Unavailable: ${dataError}`
+              : demoMode
+                ? 'Demo Mode (Offline)'
+                : 'Connected'}
           </div>
         </SettingRow>
         <SettingRow

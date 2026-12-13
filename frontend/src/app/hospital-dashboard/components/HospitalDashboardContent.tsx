@@ -152,6 +152,7 @@ export default function HospitalDashboardContent() {
     transactions,
     loading,
     demoMode,
+    dataError,
     blockHeight,
     tick,
     loadData,
@@ -484,16 +485,22 @@ export default function HospitalDashboardContent() {
               onClick={loadData}
               className="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition-all hover:bg-black/5"
               style={{
-                background: demoMode ? 'rgba(251,191,36,0.06)' : 'rgba(52,211,153,0.06)',
-                border: demoMode
-                  ? '1px solid rgba(251,191,36,0.2)'
-                  : '1px solid rgba(52,211,153,0.2)',
-                color: demoMode ? '#fbbf24' : '#34d399',
+                background: dataError
+                  ? 'rgba(248,113,113,0.08)'
+                  : demoMode
+                    ? 'rgba(251,191,36,0.06)'
+                    : 'rgba(52,211,153,0.06)',
+                border: dataError
+                  ? '1px solid rgba(248,113,113,0.25)'
+                  : demoMode
+                    ? '1px solid rgba(251,191,36,0.2)'
+                    : '1px solid rgba(52,211,153,0.2)',
+                color: dataError ? '#f87171' : demoMode ? '#fbbf24' : '#34d399',
               }}
-              title="Click to reconnect / refresh database"
+              title={dataError || 'Click to reconnect / refresh database'}
             >
               <Database size={12} />
-              {demoMode ? 'Demo Mode (Mock)' : 'Database Connected'}
+              {dataError ? 'API Unavailable' : demoMode ? 'Demo Mode (Mock)' : 'Database Connected'}
             </button>
 
             <div

@@ -498,6 +498,7 @@ interface DashboardContextProps {
   transactions: any[];
   loading: boolean;
   demoMode: boolean;
+  dataError: string | null;
   blockHeight: number;
   tick: number;
   loadData: (showSpinner?: any) => Promise<void>;
@@ -534,6 +535,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
   const [transactions, setTransactions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [demoMode, setDemoMode] = useState(false);
+  const [dataError, setDataError] = useState<string | null>(null);
   const [blockHeight, setBlockHeight] = useState(4821093);
   const [searchQuery, setSearchQuery] = useState('');
   const [tick, setTick] = useState(0);
@@ -556,21 +558,30 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         setRecipients((recipientsRes.data || []).map((r: any) => mapRecipient(r, hospitalName)));
         setTransactions((txRes?.data || []).map(mapTransaction));
         setDemoMode(false);
+        setDataError(null);
       } else {
         throw new Error('API failure');
       }
     } catch (err) {
-      console.warn('Backend API connection failed, using Premium Demo Mode:', err);
-      const hospitalName = profile?.hospital_name || 'Apollo Hospitals, Chennai';
-      setDonors(mockDonors.map((d) => ({ ...d, hospital: hospitalName })));
-      setRecipients(mockRecipients.map((r) => ({ ...r, hospital: hospitalName })));
-      const cleanHospName = hospitalName.replace(/ Hospitals?,?.*$/i, '');
-      const mappedMockTx = mockTransactions.map((tx) => ({
-        ...tx,
-        entity: tx.entity.replace(/Apollo/g, cleanHospName),
-      }));
-      setTransactions(mappedMockTx);
-      setDemoMode(true);
+      const message = err instanceof Error ? err.message : 'Live data could not be loaded';
+      console.error('Backend API connection failed:', err);
+      setDataError(message);
+
+      if (process.env.NODE_ENV === 'production') {
+        // Never present mock patient records or simulated approval actions in production.
+        setDemoMode(false);
+      } else {
+        const hospitalName = profile?.hospital_name || 'Apollo Hospitals, Chennai';
+        setDonors(mockDonors.map((d) => ({ ...d, hospital: hospitalName })));
+        setRecipients(mockRecipients.map((r) => ({ ...r, hospital: hospitalName })));
+        const cleanHospName = hospitalName.replace(/ Hospitals?,?.*$/i, '');
+        const mappedMockTx = mockTransactions.map((tx) => ({
+          ...tx,
+          entity: tx.entity.replace(/Apollo/g, cleanHospName),
+        }));
+        setTransactions(mappedMockTx);
+        setDemoMode(true);
+      }
     } finally {
       const shouldShow = typeof showSpinner === 'boolean' ? showSpinner : true;
       if (shouldShow) setLoading(false);
@@ -800,6 +811,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         transactions,
         loading,
         demoMode,
+        dataError,
         blockHeight,
         tick,
         loadData,
